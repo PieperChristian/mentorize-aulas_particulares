@@ -1,0 +1,14 @@
+{
+  "name": "mentorize",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "back-end",
+    "front-end"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace back-end",
+    "dev:front": "npm run dev --workspace front-end",
+    "typecheck": "npm run typecheck --workspace back-end && npm run typecheck --workspace front-end"
+  }
+}

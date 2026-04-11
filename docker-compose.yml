@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    env_file:
+      - ./back-end/.env
+    ports:
+      - "3333:3333"
+    volumes:
+      - ./back-end:/app
+      - /app/node_modules
+    command: npm run dev
+
+  frontend:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    env_file:
+      - ./front-end/.env
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./front-end:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+    depends_on:
+      - backend
+
+  postgres-local:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: mentorize
+      POSTGRES_PASSWORD: mentorize
+      POSTGRES_DB: mentorize
+    volumes:
+      - mentorize-postgres:/var/lib/postgresql/data
+
+volumes:
+  mentorize-postgres:

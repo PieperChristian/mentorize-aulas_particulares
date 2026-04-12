@@ -167,7 +167,7 @@ export function HomePage() {
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <Card key={i} className="overflow-hidden flex flex-col h-[380px]">
+              <Card key={i} className="overflow-hidden flex flex-col h-95">
                 <Skeleton className="h-2 w-full rounded-none" />
                 <CardHeader className="pb-2">
                    <div className="flex justify-between items-start gap-2 mb-2">

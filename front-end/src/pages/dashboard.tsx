@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
+import { Link, useNavigate, Navigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Check, X, MessageSquare, Clock } from "lucide-react";
 
@@ -15,6 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 
 interface Solicitacao {
   id: string;
@@ -134,22 +136,10 @@ export function DashboardPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 font-sans">
-      <header className="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
-        <div className="flex items-center gap-4">
-          <img src="/logo-mentorize.png" alt="Logo" className="h-8" />
-          <h1 className="text-xl font-bold text-slate-800 hidden sm:block">Painel do Professor</h1>
-        </div>
-        <div className="flex items-center gap-4">
-           <span className="text-sm font-medium text-slate-600">Olá, {user?.nome}</span>
-           <Button variant="outline" size="sm" asChild>
-             <Link to="/perfil">Meu Perfil</Link>
-           </Button>
-           <Button variant="outline" size="sm" onClick={handleLogout}>Sair</Button>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col bg-slate-50 font-sans">
+      <Header />
 
-      <div className="mx-auto max-w-6xl p-6 lg:p-8 space-y-6">
+      <main className="flex-1 mx-auto w-full max-w-6xl p-6 lg:p-8 space-y-6">
         <div className="flex flex-col gap-2">
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Gestão de Propostas</h2>
           <p className="text-slate-500">Acompanhe as solicitações de alunos e gerencie sua agenda.</p>
@@ -282,6 +272,8 @@ export function DashboardPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }

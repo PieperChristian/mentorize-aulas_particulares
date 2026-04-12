@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuthStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 
 interface AulaInfo {
   id: string;
@@ -18,12 +20,12 @@ interface AulaInfo {
   duracaoMinutos: number;
   modalidade: string;
   destaque: boolean;
-  professor: {
+  professor?: {
     nome: string;
     telefone: string;
     destaque: boolean;
   };
-  disciplina: {
+  disciplina?: {
     nome: string;
   };
 }
@@ -78,7 +80,7 @@ export function HomePage() {
       
       const payload = {
         aulaId: aula.id,
-        mensagem: `Olá, tenho interesse em agendar a aula de ${aula.disciplina.nome}.`,
+        mensagem: `Olá, tenho interesse em agendar a aula de ${aula.disciplina?.nome || 'Disciplina'}.`,
         dataHoraSolicitada: dataHoraSolicitada.toISOString(),
         modalidade: aula.modalidade
       };
@@ -98,7 +100,7 @@ export function HomePage() {
       }
 
       toast.success("Aula solicitada com sucesso!", {
-        description: `O professor ${aula.professor.nome} foi notificado.`
+        description: `O professor ${aula.professor?.nome || 'Mentor'} foi notificado.`
       });
     } catch (error: any) {
       toast.error("Erro na solicitação", { description: error.message });
@@ -110,14 +112,16 @@ export function HomePage() {
     .filter((a) =>
       search
         ? a.titulo.toLowerCase().includes(search.toLowerCase()) ||
-          a.disciplina.nome.toLowerCase().includes(search.toLowerCase()) ||
-          a.professor.nome.toLowerCase().includes(search.toLowerCase())
+          a.disciplina?.nome?.toLowerCase().includes(search.toLowerCase()) ||
+          a.professor?.nome?.toLowerCase().includes(search.toLowerCase())
         : true
     );
 
   return (
-    <main className="min-h-screen bg-slate-50 font-sans">
-      <section className="mentorize-gradient py-12 px-6 text-white shadow-md">
+    <div className="flex min-h-screen flex-col bg-slate-50 font-sans">
+      <Header />
+      <main className="flex-1">
+        <section className="mentorize-gradient py-12 px-6 text-white shadow-md">
         <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
           <img src="/logo-mentorize.png" alt="Mentorize" className="mb-6 h-20 drop-shadow-xl" />
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Catálogo de Aulas</h1>
@@ -203,7 +207,7 @@ export function HomePage() {
                 <CardHeader className="grow pb-2">
                   <div className="flex justify-between items-start gap-2">
                     <span className={cn("text-xs font-bold uppercase tracking-wider", aula.destaque ? "text-mentorize-turquoise" : "text-mentorize-blue")}>
-                      {aula.disciplina.nome}
+                      {aula.disciplina?.nome || "Disciplina"}
                     </span>
                     <span className="shrink-0 text-sm font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded-md">
                       R$ {aula.precoHora}
@@ -211,7 +215,7 @@ export function HomePage() {
                   </div>
                   <CardTitle className="text-xl leading-tight line-clamp-2 mt-2">{aula.titulo}</CardTitle>
                   <CardDescription className="text-slate-500 font-medium pt-1">
-                    Prof. {aula.professor.nome}
+                    Prof. {aula.professor?.nome || "Professor(a)"}
                   </CardDescription>
                 </CardHeader>
 
@@ -241,6 +245,8 @@ export function HomePage() {
           </div>
         )}
       </section>
-    </main>
+      </main>
+      <Footer />
+    </div>
   );
 }

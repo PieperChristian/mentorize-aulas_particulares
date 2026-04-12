@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { useAuthStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 
 export function ProfilePage() {
   const token = useAuthStore((state) => state.token);
@@ -64,24 +66,10 @@ export function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
-      <header className="flex sticky top-0 z-10 items-center justify-between border-b border-slate-200 bg-white px-8 py-4">
-        <div className="flex items-center gap-4">
-          <Link to="/">
-            <img src="/logo-mentorize.png" alt="Logo Mentorize" className="h-8" />
-          </Link>
-          <h1 className="hidden text-xl font-bold text-slate-800 sm:block">Meu Perfil</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-slate-600">Olá, {user?.nome}</span>
-          <Button variant="outline" size="sm" asChild>
-            <Link to={user?.tipoUsuario === "professor" ? "/dashboard" : "/dashboard/aluno"}>Dashboard</Link>
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleLogout}>Sair</Button>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col bg-slate-50 font-sans">
+      <Header />
 
-      <div className="mx-auto max-w-xl space-y-6 p-6 lg:p-8">
+      <main className="flex-1 mx-auto w-full max-w-xl space-y-6 p-6 lg:p-8">
         <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
           <h2 className="mb-6 text-2xl font-bold text-slate-900">Editar Perfil</h2>
 
@@ -124,7 +112,8 @@ export function ProfilePage() {
             </Button>
           </form>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

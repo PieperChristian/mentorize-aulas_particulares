@@ -8,6 +8,8 @@ import { MessageCircle } from "lucide-react";
 import { useAuthStore } from "@/lib/store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 
 interface SolicitacaoAluno {
   id: string;
@@ -73,24 +75,10 @@ export function StudentDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans">
-      <header className="flex sticky top-0 z-10 items-center justify-between border-b border-slate-200 bg-white px-8 py-4">
-        <div className="flex items-center gap-4">
-          <Link to="/">
-            <img src="/logo-mentorize.png" alt="Logo Mentorize" className="h-8" />
-          </Link>
-          <h1 className="hidden text-xl font-bold text-slate-800 sm:block">Painel do Aluno</h1>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-sm font-medium text-slate-600">Olá, {user?.nome}</span>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/perfil">Meu Perfil</Link>
-          </Button>
-          <Button variant="outline" size="sm" onClick={handleLogout}>Sair</Button>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col bg-slate-50 font-sans">
+      <Header />
 
-      <div className="mx-auto max-w-6xl space-y-6 p-6 lg:p-8">
+      <main className="flex-1 mx-auto w-full max-w-6xl space-y-6 p-6 lg:p-8">
         <div className="flex flex-col gap-2">
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Meu Histórico de Aulas</h2>
           <p className="text-slate-500">Acompanhe o status e as respostas dos professores para suas solicitações.</p>
@@ -156,7 +144,8 @@ export function StudentDashboardPage() {
             </table>
           </div>
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 }

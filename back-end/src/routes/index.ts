@@ -1,5 +1,7 @@
 import { Router } from "express";
 
+import { authRouter } from "../modules/auth/routes/auth.routes.js";
+
 const router = Router();
 
 router.get("/", (_req, res) => {
@@ -10,4 +12,7 @@ router.get("/", (_req, res) => {
   });
 });
 
+router.use("/auth", authRouter);
+
 export { router };
+

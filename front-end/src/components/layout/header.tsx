@@ -26,7 +26,7 @@ export function Header() {
             <Button variant="outline" size="sm" asChild>
               <Link to="/perfil">Perfil</Link>
             </Button>
-            <Button variant="ghost" size="sm" className="text-slate-600 hover:text-red-600" onClick={() => logout()}>Sair</Button>
+            <Button variant="outline" size="sm" className="text-slate-600 hover:text-red-600" onClick={() => logout()}>Sair</Button>
           </>
         ) : (
           <Button asChild className="bg-slate-900 text-white hover:bg-slate-800">

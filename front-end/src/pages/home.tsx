@@ -156,7 +156,7 @@ export function HomePage() {
                 <Button asChild variant="outline" className="text-slate-700">
                   <Link to={user.tipoUsuario === "professor" ? "/dashboard" : "/dashboard/aluno"}>Dashboard</Link>
                 </Button>
-                <Button variant="ghost" onClick={() => useAuthStore.getState().logout()} className="text-slate-600 hover:text-red-600">
+                <Button variant="outline" onClick={() => useAuthStore.getState().logout()} className="text-slate-600 hover:text-red-600">
                   Sair
                 </Button>
               </div>

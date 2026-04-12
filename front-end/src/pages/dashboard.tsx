@@ -152,8 +152,8 @@ export function DashboardPage() {
                 <tr>
                   <th className="px-6 py-4">Aluno</th>
                   <th className="px-6 py-4">Aula Solicitada</th>
-                  <th className="px-6 py-4 max-w-[200px]">Mensagem do Aluno</th>
-                  <th className="px-6 py-4 max-w-[200px]">Sua Resposta</th>
+                  <th className="px-6 py-4 max-w-50">Mensagem do Aluno</th>
+                  <th className="px-6 py-4 max-w-50">Sua Resposta</th>
                   <th className="px-6 py-4 text-center">Status</th>
                   <th className="px-6 py-4 text-center">Ações</th>
                 </tr>
@@ -236,10 +236,9 @@ export function DashboardPage() {
             </table>
           </div>
         </div>
-      </div>
 
       <Dialog open={selectedDialog.isOpen} onOpenChange={(open) => setSelectedDialog({ ...selectedDialog, isOpen: open })}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
               {selectedDialog.type === "aceitar" ? "Confirmar Aula" : "Recusar Solicitação"}

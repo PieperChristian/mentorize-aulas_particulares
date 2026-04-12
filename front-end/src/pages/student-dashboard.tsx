@@ -127,7 +127,7 @@ export function StudentDashboardPage() {
                       <td className="px-6 py-4">
                         {getStatusBadge(solicitacao.status)}
                       </td>
-                      <td className="px-6 py-4 max-w-[200px]">
+                      <td className="px-6 py-4 max-w-50">
                         {solicitacao.respostaProfessor ? (
                           <div className="flex gap-2 items-start text-slate-700 bg-slate-100 p-2 rounded text-xs italic">
                             <MessageCircle className="w-3 h-3 mt-0.5 shrink-0" />

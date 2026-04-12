@@ -142,6 +142,9 @@ export function DashboardPage() {
         </div>
         <div className="flex items-center gap-4">
            <span className="text-sm font-medium text-slate-600">Olá, {user?.nome}</span>
+           <Button variant="outline" size="sm" asChild>
+             <Link to="/perfil">Meu Perfil</Link>
+           </Button>
            <Button variant="outline" size="sm" onClick={handleLogout}>Sair</Button>
         </div>
       </header>

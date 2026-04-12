@@ -1,88 +1,101 @@
-# Mentorize - Aulas Particulares
+# Mentorize - Plataforma de Aulas Particulares
 
-Setup inicial do projeto full stack seguindo a documentação anexada (Mentorize.md + trab1_261.pdf).
+Mentorize é uma plataforma Full Stack que conecta alunos a professores particulares. Estudantes podem explorar um catálogo de disciplinas, ver o perfil de mentores e solicitar agendamentos de aulas. Os professores, por sua vez, têm controle total sobre as solicitações em um painel dedicado, podendo aceitar ou recusar propostas de aulas, além de manterem a comunicação fluida e direta.
 
-## Stack oficial
+![Mentorize Logo](./front-end/public/logo-mentorize.png)
 
-- Back-end: Node.js, Express, TypeScript, Prisma
-- Banco: PostgreSQL (Neon)
-- Front-end: React 19 + Vite + Tailwind CSS v4 + shadcn/ui
-- Infra: Docker + Vercel Ready
+## 🎥 Demonstração
 
-## Progresso por Sprint
+[Link para o Vídeo de Demonstração (Placeholder)](#)
 
-- ✅ Sprint 0 (concluída)
-  - Estrutura layer-based no back-end
-  - React 19 + Vite no front-end
-  - Prisma schema inicial (DER)
-  - Pasta shared/schemas com Zod
-  - Error handler global (Express)
-  - Error boundary (React)
-  - Rota 404 no front-end
-  - Logo e favicon aplicados
-- ✅ Sprint 1 (Auth)
-  - Modais de Login e Registro com JWT
-- ✅ Sprint 2 (Catálogo e Match)
-  - Home Page com Cards e Skeletons
-  - Integração com endpoint GET /aulas
-- ✅ Sprint 3 (Dashboard do Professor)
-  - Rota GET /agendamentos/professor
-  - Rota PATCH /agendamentos/:id
-  - Dashboard exibindo lista de solicitações
-  - Ações para Recusar/Confirmar uma aula
+## 🏗️ Arquitetura do Projeto
 
-## Estrutura
+O projeto adota uma arquitetura **Layer-Based** (Baseada em Camadas) organizada em um **Monorepo**. Essa estrutura promove a separação de responsabilidades (SoC), aumenta a escalabilidade do código e facilita testes isolados ou manutenções modulares.
 
-- back-end: API e Prisma
-- front-end: aplicação React
-- shared/schemas: contratos e validações comuns
+### Estrutura Monorepo
+* **`front-end/`**: Contém a aplicação cliente desenvolvida em React.
+* **`back-end/`**: Contém a API RESTful desenvolvida em Node.js/Express, servindo os dados no padrão JSON.
+* **`shared/`**: Contém lógicas, tipos (TypeScript) e schemas de validação (Zod) compartilhados entre o front-end e o back-end, garantindo integridade de ponta a ponta.
 
-## Variáveis de ambiente
+### Camadas do Back-end (Layer-Based)
+Dentro de cada domínio (ex: `usuarios`, `aulas`, `agendamentos`), seguimos um fluxo padronizado:
+1. **Routes (Rotas)**: Recebe as requisições HTTP, executa os middlewares de autenticação/validação (Zod) e repassa os parâmetros extraídos.
+2. **Controllers (Controladores)**: Opcionalmente abstraídos, cuidam de invocar a lógica de negócio associada e formulam as respostas/códigos de status adequados.
+3. **Services (Serviços)**: Contêm a lógica de domínio ou regra de negócios isolada da camada web (Express). 
+4. **Data Access (Prisma / ORM)**: Integrado aos services, são as chamadas que se comunicam de fato com o banco de dados Neon (PostgreSQL).
 
-### Back-end ([back-end/.env](back-end/.env))
+### Modelagem de Dados
+Conforme os requisitos acadêmicos, a plataforma baseia-se em quatro entidades conectadas:
+1. **Usuário**: (Aluno, Professor ou Admin). Contém as credenciais e dados de perfil (Nome, E-mail, Telefone, Senha com hash).
+2. **Aula**: Representa o serviço ofertado por um Professor (Título, Descrição, Preço, Modalidade).
+3. **Disciplina**: Representa a área de conhecimento da aula (Física, Matemática, Programação, etc.).
+4. **Solicitação (Agendamento)**: Entidade transacional principal. Vincula uma Aula a um Aluno interessado, mantendo a trilha do *status* temporário (Pendente, Aceito, Recusado), histórico de mensagens e respostas diretas do professor.
 
-- DATABASE_URL (Neon)
-- JWT_SECRET
-- PORT
-- CORS_ORIGIN
+## 🚀 Tecnologias e Stack Oficial
 
-### Front-end ([front-end/.env](front-end/.env))
+### Front-end
+* React 19 + Vite
+* Tailwind CSS v4 + class-variance-authority
+* shadcn/ui & Radix UI (Componentes acessíveis)
+* Zustand (Gerenciamento de Estado)
+* React Router DOM (SPAs)
+* Sonner (Notificações UI)
+* Lucide React (Ícones)
 
-- VITE_API_URL
+### Back-end
+* Node.js + Express
+* TypeScript
+* Prisma ORM
+* PostgreSQL (Neon)
+* Zod (Validação de schemas)
+* bcrypt & jsonwebtoken (Auth e Segurança)
 
-## Endpoints disponíveis (Sprint 0)
+## 🐳 Como rodar com Docker (Recomendado)
 
-- GET /health
-- GET /api
+O projeto já contém os arquivos Docker apropriados para desenvolvimento local.
 
-## Rodando local (sem Docker)
+1. Clone o repositório form o GitHub.
+2. Crie os arquivos `.env` respeitando os *samples*:
+   - `back-end/.env` com a sua URL do Neon e Segredos JWT:
+     ```env
+     DATABASE_URL="postgres://user:pass@host/mentorize?sslmode=require"
+     JWT_SECRET="seu-segredo-aqui"
+     PORT=3333
+     CORS_ORIGIN="http://localhost:5173"
+     ```
+   - `front-end/.env` com a referência da API Backend:
+     ```env
+     VITE_API_URL="http://localhost:3333"
+     ```
+3. Suba as instâncias via Docker Compose:
+   ```bash
+   docker compose up --build
+   ```
+4. A API estará acessível em `http://localhost:3333` e o Front-end em `http://localhost:5173`.
 
-1. Instalar dependências
-   - raiz: npm install
-   - back-end: npm install
-   - front-end: npm install
-2. Prisma
-   - npm run prisma:generate --workspace back-end
-   - npm run prisma:migrate --workspace back-end -- --name init
-3. Subir apps
-   - API: npm run dev --workspace back-end
-   - Front: npm run dev --workspace front-end
+## 🛠 Como rodar localmente sem Docker
 
-## Rodando com Docker
+Caso deseje rodar os ambientes isoladamente através do Node Package Manager:
 
-1. docker compose up --build
-2. Front-end: [http://localhost:5173](http://localhost:5173)
-3. API: [http://localhost:3333](http://localhost:3333)
+1. **Instalação:** 
+   Estando na raiz, instale as dependências globalmente ou para cada workspace:
+   ```bash
+   npm install
+   ```
 
-## Vercel Ready
+2. **Banco de Dados (Prisma):** 
+   Aplique eventuais migrações pendentes no seu banco configurado via `.env` do backend:
+   ```bash
+   npm run prisma:generate --workspace back-end
+   npm run prisma:migrate --workspace back-end
+   ```
 
-Arquivo [vercel.json](vercel.json) configurado para build/deploy do front-end.
+3. **Subindo as Aplicações Paralelo:** 
+   - Backend `npm run dev --workspace back-end`
+   - Frontend `npm run dev --workspace front-end`
 
-Variáveis recomendadas no deploy:
+## ☁️ Deploy (Vercel Ready)
 
-- VITE_API_URL
-
-## Observações
-
-- Banco Neon já configurado em [back-end/.env](back-end/.env).
-- Commits e push devem ocorrer apenas após validação funcional e typecheck limpo.
+Monorepo estruturado para implantação simplificada:
+- O arquivo `vercel.json` gerencia o SPA Fallback para rotas dinâmicas do front-end (`rewrites`) garantindo que as URLs do React não causem 404/Not Found.
+- Durante o build da Vercel, defina o *Root Directory* de seu repositório sem alterar as configurações padrão de framework caso aponte para o *front-end*. Configure, nas variáveis de ambiente na ferramenta, a `VITE_API_URL` do seu deployment server-side.

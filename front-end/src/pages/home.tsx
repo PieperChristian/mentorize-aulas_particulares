@@ -141,15 +141,21 @@ export function HomePage() {
               <Star className="mr-2 h-4 w-4" fill={showDestaques ? "currentColor" : "none"} />
               Destaques
             </Button>
-            {!token && (
+            {!user && (
               <Button asChild className="bg-slate-900 text-white hover:bg-slate-800">
                 <Link to="/login">Entrar</Link>
               </Button>
             )}
-            {token && (
-              <Button asChild className="bg-slate-900 text-white hover:bg-slate-800">
-                <Link to="/dashboard">Dashboard</Link>
-              </Button>
+            {user && (
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-slate-800">Olá, {user.nome.split(" ")[0]}</span>
+                <Button asChild variant="outline" className="text-slate-700">
+                  <Link to={user.tipoUsuario === "professor" ? "/dashboard" : "/dashboard/aluno"}>Dashboard</Link>
+                </Button>
+                <Button variant="ghost" onClick={() => useAuthStore.getState().logout()} className="text-slate-600 hover:text-red-600">
+                  Sair
+                </Button>
+              </div>
             )}
           </div>
         </div>

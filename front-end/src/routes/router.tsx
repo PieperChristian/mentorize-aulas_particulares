@@ -5,6 +5,8 @@ import { NotFoundPage } from "@/pages/not-found";
 import { LoginPage } from "@/pages/login";
 import { RegisterPage } from "@/pages/register";
 import { DashboardPage } from "@/pages/dashboard";
+import { StudentDashboardPage } from "@/pages/student-dashboard";
+import { ProfilePage } from "@/pages/profile";
 import { ProtectedRoute } from "@/components/layout/protected-route";
 
 export const appRouter = createBrowserRouter([
@@ -26,6 +28,14 @@ export const appRouter = createBrowserRouter([
       {
         path: "/dashboard",
         element: <DashboardPage />
+      },
+      {
+        path: "/dashboard/aluno",
+        element: <StudentDashboardPage />
+      },
+      {
+        path: "/perfil",
+        element: <ProfilePage />
       }
     ]
   },

@@ -36,6 +36,30 @@ agendamentosRouter.get("/professor", authMiddleware, async (req: Request, res: R
   }
 });
 
+agendamentosRouter.get("/aluno", authMiddleware, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const alunoId = req.usuarioId;
+    if (req.tipoUsuario !== "aluno") {
+      res.status(403).json({ message: "Apenas alunos podem acessar esta rota" });
+      return;
+    }
+
+    const solicitacoes = await prisma.solicitacao.findMany({
+      where: { alunoId },
+      include: {
+        aula: {
+          select: { titulo: true, professor: { select: { nome: true, telefone: true } }, disciplina: { select: { nome: true } } }
+        }
+      },
+      orderBy: { dataHoraCriacao: "desc" }
+    });
+
+    res.json(solicitacoes);
+  } catch (error) {
+    next(error);
+  }
+});
+
 const patchStatusSchema = z.object({
   status: z.enum(["CONFIRMADO", "RECUSADO", "aceita", "recusada"]),
   resposta_professor: z.string().optional()

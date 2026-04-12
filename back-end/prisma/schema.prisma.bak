@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoUsuario {
+  aluno
+  professor
+  admin
+}
+
+enum NivelDisciplina {
+  iniciante
+  intermediario
+  avancado
+}
+
+enum ModalidadeAula {
+  online
+  presencial
+}
+
+enum StatusSolicitacao {
+  pendente
+  aceita
+  recusada
+  contra_proposta
+}
+
+enum StatusAgendamento {
+  agendada
+  concluida
+  cancelada
+}
+
+enum AcaoLog {
+  LOGIN
+  CRIAR_AULA
+  EDITAR_AULA
+  EXCLUIR_AULA
+  CRIAR_SOLICITACAO
+  ACEITAR_SOLICITACAO
+  RECUSAR_SOLICITACAO
+  AVALIAR_AULA
+}
+
+model Usuario {
+  id                 String                @id @default(uuid())
+  nome               String
+  email              String                @unique
+  telefone           String?
+  senhaHash          String                @map("senha_hash")
+  tipoUsuario        TipoUsuario           @map("tipo_usuario")
+  destaque           Boolean               @default(false)
+  ativo              Boolean               @default(true)
+  dataHoraCriacao    DateTime              @default(now()) @map("data_hora_criacao")
+  updatedAt          DateTime              @updatedAt @map("updated_at")
+  deletedAt          DateTime?             @map("deleted_at")
+  disciplinasUsuario DisciplinaUsuario[]
+  aulas              Aula[]
+  solicitacoes       Solicitacao[]
+  logs               Log[]
+
+  @@map("usuarios")
+}
+
+model Disciplina {
+  id                 String                @id @default(uuid())
+  nome               String                @unique
+  descricao          String?
+  aulas              Aula[]
+  disciplinasUsuario DisciplinaUsuario[]
+  updatedAt          DateTime              @updatedAt @map("updated_at")
+  deletedAt          DateTime?             @map("deleted_at")
+
+  @@map("disciplinas")
+}
+
+model DisciplinaUsuario {
+  id           String          @id @default(uuid())
+  usuarioId    String          @map("usuario_id")
+  disciplinaId String          @map("disciplina_id")
+  nivel        NivelDisciplina @default(iniciante)
+  usuario      Usuario         @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  disciplina   Disciplina      @relation(fields: [disciplinaId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, disciplinaId])
+  @@map("disciplinas_usuarios")
+}
+
+model Aula {
+  id              String            @id @default(uuid())
+  professorId     String            @map("professor_id")
+  disciplinaId    String            @map("disciplina_id")
+  titulo          String
+  descricao       String
+  precoHora       Decimal           @map("preco_hora") @db.Decimal(10, 2)
+  duracaoMinutos  Int               @map("duracao_minutos")
+  modalidade      ModalidadeAula
+  destaque        Boolean           @default(false)
+  ativo           Boolean           @default(true)
+  dataHoraCriacao DateTime          @default(now()) @map("data_hora_criacao")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+  deletedAt       DateTime?         @map("deleted_at")
+  professor       Usuario           @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  disciplina      Disciplina        @relation(fields: [disciplinaId], references: [id], onDelete: Restrict)
+  solicitacoes    Solicitacao[]
+
+  @@index([professorId])
+  @@index([disciplinaId])
+  @@map("aulas")
+}
+
+model Solicitacao {
+  id                 String            @id @default(uuid())
+  alunoId            String            @map("aluno_id")
+  aulaId             String            @map("aula_id")
+  mensagem           String
+  dataHoraSolicitada DateTime          @map("data_hora_solicitada")
+  status             StatusSolicitacao @default(pendente)
+  dataHoraCriacao    DateTime          @default(now()) @map("data_hora_criacao")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+  deletedAt          DateTime?         @map("deleted_at")
+  aluno              Usuario           @relation(fields: [alunoId], references: [id], onDelete: Restrict)
+  aula               Aula              @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+  agendamento        Agendamento?
+
+  @@index([alunoId])
+  @@index([aulaId])
+  @@map("solicitacoes")
+}
+
+model Agendamento {
+  id                  String            @id @default(uuid())
+  solicitacaoId       String            @unique @map("solicitacao_id")
+  dataHoraInicio      DateTime          @map("data_hora_inicio")
+  dataHoraFim         DateTime          @map("data_hora_fim")
+  status              StatusAgendamento @default(agendada)
+  linkOnline          String?           @map("link_online")
+  local               String?
+  dataHoraConfirmacao DateTime?         @map("data_hora_confirmacao")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  deletedAt           DateTime?         @map("deleted_at")
+  solicitacao         Solicitacao       @relation(fields: [solicitacaoId], references: [id], onDelete: Cascade)
+  avaliacao           Avaliacao?
+
+  @@map("agendamentos")
+}
+
+model Avaliacao {
+  id            String      @id @default(uuid())
+  agendamentoId String      @unique @map("agendamento_id")
+  nota          Int
+  comentario    String?
+  dataAvaliacao DateTime    @default(now()) @map("data_avaliacao")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  deletedAt     DateTime?   @map("deleted_at")
+  agendamento   Agendamento @relation(fields: [agendamentoId], references: [id], onDelete: Cascade)
+
+  @@map("avaliacoes")
+}
+
+model Log {
+  id          String    @id @default(uuid())
+  usuarioId   String    @map("usuario_id")
+  acao        AcaoLog
+  entidade    String
+  entidadeId  String?   @map("entidade_id")
+  descricao   String?
+  dataHoraAcao DateTime @default(now()) @map("data_hora_acao")
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("logs")
+}

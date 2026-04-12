@@ -122,6 +122,7 @@ model Solicitacao {
   mensagem           String
   dataHoraSolicitada DateTime          @map("data_hora_solicitada")
   status             StatusSolicitacao @default(pendente)
+  respostaProfessor  String?           @map("resposta_professor")
   dataHoraCriacao    DateTime          @default(now()) @map("data_hora_criacao")
   updatedAt          DateTime          @updatedAt @map("updated_at")
   deletedAt          DateTime?         @map("deleted_at")

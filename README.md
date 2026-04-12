@@ -20,9 +20,16 @@ Setup inicial do projeto full stack seguindo a documentação anexada (Mentorize
   - Error boundary (React)
   - Rota 404 no front-end
   - Logo e favicon aplicados
-- ⏳ Sprint 1 (Auth)
-- ⏳ Sprint 2 (Dashboard)
-- ⏳ Sprint 3 (Agendamentos)
+- ✅ Sprint 1 (Auth)
+  - Modais de Login e Registro com JWT
+- ✅ Sprint 2 (Catálogo e Match)
+  - Home Page com Cards e Skeletons
+  - Integração com endpoint GET /aulas
+- ✅ Sprint 3 (Dashboard do Professor)
+  - Rota GET /agendamentos/professor
+  - Rota PATCH /agendamentos/:id
+  - Dashboard exibindo lista de solicitações
+  - Ações para Recusar/Confirmar uma aula
 
 ## Estrutura
 

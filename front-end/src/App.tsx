@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
+import { Toaster } from "sonner";
 
 import { AppErrorBoundary } from "./components/layout/error-boundary";
 import { appRouter } from "./routes/router";
@@ -14,6 +15,7 @@ export function App() {
 
   return (
     <AppErrorBoundary>
+      <Toaster position="top-right" />
       <RouterProvider router={appRouter} />
     </AppErrorBoundary>
   );

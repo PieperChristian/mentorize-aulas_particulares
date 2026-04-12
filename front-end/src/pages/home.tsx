@@ -190,7 +190,7 @@ export function HomePage() {
         ) : filteredAulas.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center opacity-70">
             <Search className="mb-4 h-12 w-12 text-slate-400" />
-            <h3 className="text-xl font-medium text-slate-600">Nenhuma aula encontrada</h3>
+            <h3 className="text-xl font-medium text-slate-600">Nenhuma aula encontrada para este filtro</h3>
             <p className="text-slate-500">Tente buscar por outras palavras-chave ou remover o filtro de Destaques.</p>
           </div>
         ) : (
@@ -198,7 +198,7 @@ export function HomePage() {
             {filteredAulas.map((aula) => (
               <Card key={aula.id} className="group relative flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg h-full">
                 {aula.destaque && (
-                  <div className="absolute right-[-10px] top-[-10px] z-10 rotate-12 rounded-full bg-mentorize-gold p-2 text-white shadow-md">
+                  <div className="absolute -right-2.5 -top-2.5 z-10 rotate-12 rounded-full bg-mentorize-gold p-2 text-white shadow-md">
                     <Star className="h-5 w-5 fill-current" />
                   </div>
                 )}
@@ -227,7 +227,7 @@ export function HomePage() {
                   </div>
                 </CardContent>
 
-                <CardFooter className="pt-0 pb-4 px-6 border-t border-slate-100 pt-4 mt-auto">
+                <CardFooter className="pb-4 px-6 border-t border-slate-100 pt-4 mt-auto">
                   <Button 
                     className={cn(
                         "w-full gap-2 transition-transform active:scale-95 font-semibold", 
